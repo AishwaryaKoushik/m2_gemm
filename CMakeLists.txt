@@ -1,0 +1,67 @@
+cmake_minimum_required(VERSION 3.20)
+project(m2_gemm CXX)
+
+
+set(CMAKE_CXX_STANDARD 17) 
+#Set the C++ standard to C++17. This ensures that the compiler uses the features and syntax of the C++17 standard.
+
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+ #* Ensure that the specified C++ standard is required. This prevents the compiler from falling back to an older standard if C++17 is not supported.
+
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release)
+endif()
+
+ #* If the build type is not specified, set it to Release by default. This ensures that the build is optimized for performance.
+
+
+set(CMAKE_CXX_FLAGS_RELEASE "-O3")
+
+# * Set the compiler flags for the Release build type. The "-O3" flag enables high-level optimizations for better performance.
+
+
+add_compile_options(-mcpu=native -Wall -Wextra)
+#* Add additional compiler options. The "-mcpu=native" flag optimizes the code for the host CPU architecture(uses all instructions in the CPU), while "-Wall" and "-Wextra" enable additional warning messages to help catch potential issues in the code.
+
+
+include_directories(include)
+# * Include the "include" directory in the search path for header files. This allows the compiler to find and use the header files located in this directory.
+
+add_executable(bench bench/main.cpp)
+#* Create an executable target named "bench" using the source file "bench/main.cpp". This will compile the specified source file and link it to create the final executable.
+
+
+
+
+ 
+#[[                    CMake
+#                    │
+#                      ▼
+#             Project: m2_gemm
+#                      │
+#                      ▼
+#                  C++17
+#                      │
+#                      ▼
+#              Release build
+#                      │
+#                      ▼
+                    -O3
+                      │
+                      ▼
+        Optimize for this CPU (-mcpu=native)
+                      │
+                      ▼
+             Enable warnings
+             (-Wall -Wextra)
+                      │
+                      ▼
+          Search headers in include/
+                      │
+                      ▼
+       Compile bench/main.cpp
+                      │
+                      ▼
+              executable: bench
+]]
+
