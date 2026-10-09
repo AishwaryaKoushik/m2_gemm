@@ -39,7 +39,9 @@ Line mapping (from `grep -n "for (int" include/gemm.hpp`):
 1. **Why is naive stuck near the same GFLOPS at every size?**
    Its inner loop is a reduction into one variable `acc`; each add must
    wait for the previous one. Speed is set by the latency of the dependent
-   chain, not by the matrix size. (Hypothesis, to be measured on Day 4.)
+   chain, not by the matrix size. Every inner loop iteration moves down across
+   every column of B. It skips a total of noOfCols*4 bytes every time. This is 
+   very inefficient. (Hypothesis, to be measured on Day 4.)
 
 2. **What changed about memory access between ijk and ikj?**
    In ijk the inner loop walks down a column of B (stride N floats), so
