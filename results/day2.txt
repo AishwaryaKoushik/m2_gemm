@@ -1,0 +1,11 @@
+   Optimizer      N    median_ms     GFLOPS    rel_error  check
+naive-ijk       128        2.270       1.85     4.78e-07     OK
+reorder-ikj     128        0.165      25.46     4.78e-07     OK
+naive-ijk       256       14.478       2.32     6.02e-07     OK
+reorder-ikj     256        1.204      27.88     6.02e-07     OK
+naive-ijk       512      134.811       1.99     1.17e-06     OK
+reorder-ikj     512        9.498      28.26     1.17e-06     OK
+naive-ijk      1024     1192.741       1.80     1.53e-06     OK
+reorder-ikj    1024       75.710      28.36     1.53e-06     OK
+naive-ijk      2048    18000.201       0.95     2.03e-06     OK
+reorder-ikj    2048      629.204      27.30     2.03e-06     OK

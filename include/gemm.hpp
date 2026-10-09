@@ -1,4 +1,7 @@
 #pragma once
+#include <cstddef>
+
+#define GEMM_NOINLINE __attribute__((noinline))
 
 /*
     Accumulation done in double precision used for accuracy.
@@ -25,7 +28,7 @@ inline void gemm_reference(int M, int N, int K, const float *A, const float *B, 
     Simplest naive implementation
     Will be optimised later
 */
-inline void gemm_naive_stub(int M, int N, int K, const float *A, const float *B, float *C)
+inline GEMM_NOINLINE void gemm_naive(int M, int N, int K, const float *A, const float *B, float *C)
 {
     for (int i = 0; i < M; ++i)
     {
@@ -40,3 +43,37 @@ inline void gemm_naive_stub(int M, int N, int K, const float *A, const float *B,
         }
     }
 }
+
+/*
+    restrict is a promise to the compiler. it doesnt physically separate the memory of A, B and C but promises that A,B and C do not have overlapping memory
+    without this compiler should worry about the C writes affecting further A and B reads.
+*/
+inline GEMM_NOINLINE void gemm_ikj(int M, int N, int K, const float *__restrict A, const float *__restrict B, float *__restrict C)
+{
+    for (size_t i = 0; i < static_cast<size_t>(M) * N; ++i)
+        C[i] = 0.0f;
+
+    for (int i = 0; i < M; ++i)
+    {
+        for (int k = 0; k < K; ++k)
+        {
+            float a = A[i * K + k];
+            for (int j = 0; j < N; ++j)
+            {
+                C[i * N + j] += a * B[k * N + j];
+            }
+        }
+    }
+}
+
+/*
+    Benchmarking - measuring how fast my code is ie, how fast the operations are performed
+    inline - telling the compiler - hey compiler, replace the function call with its body.
+        this saves times as the normal flow - in main(), f() => go to the f(), return, come back to main(). Has a lot of overhead
+        function call boundary disappears
+    noinline - hey compiler, do not insert the function body here. Avoids the optimizer merge the func code into the benchmark code
+
+    inline in header files like these also means linkage/ODR rules that says thay the function will be included in all the files that include it
+    butit doesnt guarantee that the compiler will actually inline that func
+    it is safe to define in a header but noinlin says dont inline it for benchmarking
+*/
