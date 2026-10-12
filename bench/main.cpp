@@ -15,14 +15,20 @@ int main()
 {
     const Candidate candidates[] = {
         {"naive-ijk", gemm_naive},
-        {"reorder-ikj", gemm_ikj}};
-    std::FILE *csv = std::fopen("results/day2.csv", "w");
+        {"reorder-ikj", gemm_ikj},
+        {"tiled_16", gemm_tiled<16>},
+        {"tiled_32", gemm_tiled<32>},
+        {"tiled_64", gemm_tiled<64>},
+        {"tiled_128", gemm_tiled<128>},
+        {"tiled_256", gemm_tiled<256>}};
+    std::FILE *csv = std::fopen("results/day3.csv", "w");
 
     if (csv)
         std::fprintf(csv, "version,N,median_ms,gflops,rel_error\n");
     std::fflush(stdout);
 
     std::printf("%12s %6s %12s %10s %12s %6s\n", "Optimizer", "N", "median_ms", "GFLOPS", "rel_error", "check");
+    // using 500 and 512 for the test run. Full range - {128, 256, 512, 1024, 2048}
     for (int N : {128, 256, 512, 1024, 2048})
     {
         Matrix A(N, N), B(N, N), C(N, N), C_ref(N, N);
@@ -32,8 +38,8 @@ int main()
         std::fprintf(stderr, "Computing for N=%d , please wait\n", N);
         gemm_reference(N, N, N, A.data, B.data, C_ref.data);
 
-        const int warmup = N > 512 ? 1 : 3;
-        const int runs = N <= 512 ? 11 : (N == 1024 ? 5 : 3);
+        const int warmup = 3;
+        const int runs = N >= 2048 ? 5 : 11;
         // For every N check all the optimizations ie, all the candidates
 
         for (const Candidate &c : candidates)

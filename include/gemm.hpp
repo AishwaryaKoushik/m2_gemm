@@ -1,5 +1,6 @@
 #pragma once
 #include <cstddef>
+#include <algorithm>
 
 #define GEMM_NOINLINE __attribute__((noinline))
 
@@ -50,8 +51,8 @@ inline GEMM_NOINLINE void gemm_naive(int M, int N, int K, const float *A, const 
 */
 inline GEMM_NOINLINE void gemm_ikj(int M, int N, int K, const float *__restrict A, const float *__restrict B, float *__restrict C)
 {
-    for (size_t i = 0; i < static_cast<size_t>(M) * N; ++i)
-        C[i] = 0.0f;
+    for (size_t idx = 0; idx < static_cast<size_t>(M) * N; ++idx)
+        C[idx] = 0.0f;
 
     for (int i = 0; i < M; ++i)
     {
@@ -61,6 +62,38 @@ inline GEMM_NOINLINE void gemm_ikj(int M, int N, int K, const float *__restrict 
             for (int j = 0; j < N; ++j)
             {
                 C[i * N + j] += a * B[k * N + j];
+            }
+        }
+    }
+}
+
+template <int BLK>
+inline GEMM_NOINLINE void gemm_tiled(int M, int N, int K, const float *__restrict A, const float *__restrict B, float *__restrict C)
+{
+    for (size_t idx = 0; idx < static_cast<size_t>(M) * N; ++idx)
+        C[idx] = 0.0f;
+
+    for (int ii = 0; ii < M; ii += BLK)
+    {
+        const int i_end = std::min(ii + BLK, M);
+        for (int kk = 0; kk < K; kk += BLK)
+        {
+            const int k_end = std::min(kk + BLK, K);
+            for (int jj = 0; jj < N; jj += BLK)
+            {
+                const int j_end = std::min(jj + BLK, N);
+
+                for (int i = ii; i < i_end; ++i)
+                { // since ii, jj, kk are bloack starts and i_end, j_end and k_end are block ends
+                    for (int k = kk; k < k_end; ++k)
+                    {
+                        float a = A[i * K + k];
+                        for (int j = jj; j < j_end; ++j)
+                        {
+                            C[i * N + j] += a * B[k * N + j];
+                        }
+                    }
+                }
             }
         }
     }

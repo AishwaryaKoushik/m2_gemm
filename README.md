@@ -13,12 +13,33 @@ Established a working FP32 GEMM baseline and benchmark harness, validating resul
 
 ### Day 2: loop reordering (Apple M2 Air, FP32, single thread)
 
-| N    | naive_ijk GFLOPS | reorder_ikj GFLOPS | speedup |
-| ---- | ---------------- | ------------------ | ------- |
-| 128  | 1.66             | 23.71              | 14.3x   |
-| 256  | 2.32             | 27.88              | 12.0x   |
-| 512  | 1.99             | 28.22              | 14.2x   |
-| 1024 | 1.76             | 28.37              | 16.1x   |
-| 2048 | 0.94             | 27.24              | 29.0x   |
+| N    | naive_ijk GFLOPS | reorder_ikj GFLOPS | speedup | rel_error |
+| ---- | ---------------- | ------------------ | ------- | --------- |
+| 128  | 1.66             | 23.71              | 14.3x   | 4.78e-07  |
+| 256  | 2.32             | 27.88              | 12.0x   | 6.02e-07  |
+| 512  | 1.99             | 28.22              | 14.2x   | 1.17e-06  |
+| 1024 | 1.76             | 28.37              | 16.1x   | 1.53e-06  |
+| 2048 | 0.94             | 27.24              | 29.0x   | 2.03e-06  |
 
 Swapping the loop order from i-j-k to i-k-j gives a 12-29x speedup with identical results. The naive inner loop is a dependent reduction with a strided walk down B. The reordered loop is stride-1 and compiler auto-vectorized (NEON, width 4). ikj stays flat at ~28 GFLOPS across all sizes, so the cache is not its bottleneck; the next step is to keep C in registers.
+
+### Day 3: cache blocking (M2 Air, FP32, single thread)
+
+| Version     | N=512 | N=1024 | N=2048 |
+| ----------- | ----- | ------ | ------ |
+| reorder-ikj | 27.94 | 27.44  | 26.89  |
+| tiled_16    | 12.50 | 11.93  | 10.30  |
+| tiled_32    | 15.42 | 14.37  | 12.93  |
+| tiled_64    | 21.98 | 20.03  | 16.13  |
+| tiled_128   | 26.68 | 22.93  | 18.96  |
+| tiled_256   | 23.72 | 21.97  | 21.10  |
+
+![heatmap](results/day3_heatmap.png)
+
+Simple tiling did not beat the untiled ikj loop at any size. The best tile
+at N=2048 (256) reaches 21.1 GFLOPS vs 26.9 for ikj. ikj already streams
+memory in stride-1 order and runs flat across sizes, so the cache was not
+its bottleneck. Tiling also splits the k loop, which makes C get reloaded
+N/BLK times. The limit is load/store operations per FMA, which tiles do not
+change. The next step is a register-blocked NEON microkernel with packed
+operands. Details: [results/day3_notes.md](results/day3_notes.md).
