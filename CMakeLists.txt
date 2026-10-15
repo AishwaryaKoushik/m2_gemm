@@ -30,6 +30,15 @@ include_directories(include)
 add_executable(bench bench/main.cpp)
 #* Create an executable target named "bench" using the source file "bench/main.cpp". This will compile the specified source file and link it to create the final executable.
 
+find_package(Threads REQUIRED)
+#Finds the compiler's thread support
+
+add_executable(peak bench/peak.cpp)
+add_executable(stream bench/stream.cpp)
+
+target_link_libraries(stream Threads::Threads)
+#Connects the dependency to the target ie, gives stream the thread-related build requirements
+
 
 
 

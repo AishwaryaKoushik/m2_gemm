@@ -1,0 +1,14 @@
+  NACC GFLOPS(median)   GFLOPS(best)
+     1           6.53           6.96
+     2          13.72          13.93
+     4          27.85          27.95
+     8          55.13          55.18
+    12          81.13          81.65
+    16          99.07          99.08
+    24          95.33          99.98
+    28          95.71          96.17
+    32          48.76          49.23
+    36          62.55          62.87
+
+Estimated clock from the 1-accumulator chain: 3.48 GHz (assumes 4-cycle FMA latency)
+(checksum 1.16098e+10, ignore: it only keeps the compiler honest)

@@ -43,3 +43,23 @@ its bottleneck. Tiling also splits the k loop, which makes C get reloaded
 N/BLK times. The limit is load/store operations per FMA, which tiles do not
 change. The next step is a register-blocked NEON microkernel with packed
 operands. Details: [results/day3_notes.md](results/day3_notes.md).
+
+### Day 4: machine limits (M2 Air)
+
+| Measurement                                 | Result                                                |
+| ------------------------------------------- | ----------------------------------------------------- |
+| Single-core FP32 NEON peak                  | 99.1 GFLOPS (needs about 16 independent accumulators) |
+| Theoretical peak (32 FLOP/cycle x 3.48 GHz) | 111 GFLOPS (measured is 89%)                          |
+| Memory bandwidth, 1 thread                  | 72 GB/s                                               |
+| Memory bandwidth, 4 threads                 | 71 GB/s (no scaling)                                  |
+| Roofline ridge point (1 core)               | 1.4 FLOP/byte                                         |
+
+![fma curve](results/day4_fma_curve.png)
+
+GFLOPS doubles with each doubling of accumulators up to 16, then plateaus.
+Past about 28 accumulators it halves, probably from register spilling (32
+NEON registers). One core already saturates memory bandwidth, so extra
+threads add nothing. At N=2048, reorder-ikj reaches 27% of the measured
+single-core peak, tiled_256 21%, and the naive loop 0.9%. Hypothesis for
+Day 5: ikj is limited by load/store operations around each FMA.
+Details: [results/peak.md](results/peak.md).
