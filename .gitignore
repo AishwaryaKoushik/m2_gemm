@@ -5,3 +5,20 @@ results/main.s
 .gemm/results/peak.s
 .gemm/
 thingstolearnresults/kernel.s
+# Build output
+build/
+cmake-build-*/
+
+# Python environments and caches
+.gemm/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
