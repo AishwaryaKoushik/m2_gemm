@@ -1,0 +1,23 @@
+check 8x8          kc=1    rel_error=9.44e-08 OK
+check 8x8          kc=7    rel_error=9.35e-08 OK
+check 8x8          kc=64   rel_error=2.20e-07 OK
+check 8x8          kc=256  rel_error=2.87e-07 OK
+check 8x12         kc=1    rel_error=7.72e-08 OK
+check 8x12         kc=7    rel_error=8.59e-08 OK
+check 8x12         kc=64   rel_error=2.01e-07 OK
+check 8x12         kc=256  rel_error=4.06e-07 OK
+check 4x16         kc=1    rel_error=7.66e-08 OK
+check 4x16         kc=7    rel_error=5.08e-08 OK
+check 4x16         kc=64   rel_error=1.67e-07 OK
+check 4x16         kc=256  rel_error=2.62e-07 OK
+
+kernel       kc     GFLOPS    % of peak
+8x8          64      94.28        94.3%
+8x8         256     109.57       109.6%
+8x8         512     110.53       110.5%
+8x12         64     107.09       107.1%
+8x12        256     109.49       109.5%
+8x12        512     104.86       104.9%
+4x16         64      97.09        97.1%
+4x16        256     100.08       100.1%
+4x16        512     100.91       100.9%

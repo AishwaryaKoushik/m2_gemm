@@ -35,6 +35,7 @@ find_package(Threads REQUIRED)
 
 add_executable(peak bench/peak.cpp)
 add_executable(stream bench/stream.cpp)
+add_executable(kernel_bench bench/kernel_bench.cpp)
 
 target_link_libraries(stream Threads::Threads)
 #Connects the dependency to the target ie, gives stream the thread-related build requirements

@@ -297,7 +297,6 @@ for (auto &th : pool)
 }
 ```
 
-The join loop must be outside the creation loop. If joining is inside the creation loop, the program waits for the first worker, then on the next iteration tries to join that same thread again. A second `join()` on an already-joined thread throws `std::system_error` (such as `Invalid argument`). Creating all workers before joining them allows their work to overlap.
 
 ---
 
