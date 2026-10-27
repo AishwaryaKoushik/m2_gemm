@@ -63,3 +63,19 @@ threads add nothing. At N=2048, reorder-ikj reaches 27% of the measured
 single-core peak, tiled_256 21%, and the naive loop 0.9%. Hypothesis for
 Day 5: ikj is limited by load/store operations around each FMA.
 Details: [results/peak.md](results/peak.md).
+
+
+### Day 5: NEON microkernels (M2 Air, FP32, single core, hot L1-resident data)
+
+| Kernel | kc=64  | kc=256 | kc=512 |
+| ------ | ------ | ------ | ------ |
+| 8x8    | 91.97  | 109.34 | 107.65 |
+| 8x12   | 103.77 | 106.59 | 107.71 |
+| 4x16   | 104.49 | 103.95 | 102.33 |
+
+GFLOPS, second of two runs (run-to-run difference 0-4%). The best result,
+8x8 at kc=256, is 98% of the 111 GFLOPS theoretical peak and about 4x the
+auto-vectorized `ikj` loop. The three shapes are within about 7% of each
+other at kc >= 256. These are hot-cache kernel numbers, not full-GEMM
+performance; Day 6 measures the full pipeline.
+Details: [results/day5_notes.md](results/day5notes.md).
