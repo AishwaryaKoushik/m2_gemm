@@ -40,6 +40,8 @@ add_executable(kernel_bench bench/kernel_bench.cpp)
 target_link_libraries(stream Threads::Threads)
 #Connects the dependency to the target ie, gives stream the thread-related build requirements
 
+add_executable(blis_bench bench/blis_bench.cpp)
+
 
 
 

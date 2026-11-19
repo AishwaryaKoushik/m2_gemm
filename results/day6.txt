@@ -1,0 +1,44 @@
+Default blocking (MC=128, KC=256, NC=1024):
+  blis_8x8   M=1     N=1     K=1     rel_error=0.00e+00 OK
+  blis_8x8   M=7     N=5     K=3     rel_error=5.03e-08 OK
+  blis_8x8   M=8     N=8     K=8     rel_error=9.85e-08 OK
+  blis_8x8   M=9     N=9     K=9     rel_error=9.42e-08 OK
+  blis_8x8   M=100   N=100   K=100   rel_error=3.86e-07 OK
+  blis_8x8   M=257   N=257   K=257   rel_error=7.98e-07 OK
+  blis_8x8   M=300   N=200   K=500   rel_error=5.46e-07 OK
+  blis_8x8   M=513   N=129   K=257   rel_error=6.27e-07 OK
+  blis_8x8   M=1000  N=1000  K=1000  rel_error=3.87e-07 OK
+  blis_8x8   M=1023  N=1023  K=1023  rel_error=4.24e-07 OK
+  blis_8x12  M=1     N=1     K=1     rel_error=0.00e+00 OK
+  blis_8x12  M=7     N=5     K=3     rel_error=5.03e-08 OK
+  blis_8x12  M=8     N=8     K=8     rel_error=9.85e-08 OK
+  blis_8x12  M=9     N=9     K=9     rel_error=9.42e-08 OK
+  blis_8x12  M=100   N=100   K=100   rel_error=3.86e-07 OK
+  blis_8x12  M=257   N=257   K=257   rel_error=7.98e-07 OK
+  blis_8x12  M=300   N=200   K=500   rel_error=5.46e-07 OK
+  blis_8x12  M=513   N=129   K=257   rel_error=6.27e-07 OK
+  blis_8x12  M=1000  N=1000  K=1000  rel_error=3.87e-07 OK
+  blis_8x12  M=1023  N=1023  K=1023  rel_error=4.24e-07 OK
+Small blocking (MC=36, KC=50, NC=60):
+  blis_8x8   M=7     N=5     K=3     rel_error=5.03e-08 OK
+  blis_8x8   M=100   N=100   K=100   rel_error=2.32e-07 OK
+  blis_8x8   M=257   N=257   K=257   rel_error=2.00e-07 OK
+  blis_8x8   M=513   N=129   K=257   rel_error=1.76e-07 OK
+  blis_8x12  M=7     N=5     K=3     rel_error=5.03e-08 OK
+  blis_8x12  M=100   N=100   K=100   rel_error=2.32e-07 OK
+  blis_8x12  M=257   N=257   K=257   rel_error=2.00e-07 OK
+  blis_8x12  M=513   N=129   K=257   rel_error=1.76e-07 OK
+
+version         N    median_ms     GFLOPS   % of 111    rel_error  check
+ikj           256        1.211      27.71      25.0%     6.02e-07     OK
+blis_8x8      256        0.400      83.89      75.6%     6.02e-07     OK
+blis_8x12     256        0.381      88.15      79.4%     6.02e-07     OK
+ikj           512        9.564      28.07      25.3%     1.17e-06     OK
+blis_8x8      512        2.827      94.97      85.6%     6.38e-07     OK
+blis_8x12     512        2.777      96.67      87.1%     6.38e-07     OK
+ikj          1024       77.608      27.67      24.9%     1.53e-06     OK
+blis_8x8     1024       21.754      98.72      88.9%     4.48e-07     OK
+blis_8x12    1024       21.490      99.93      90.0%     4.48e-07     OK
+ikj          2048      641.577      26.78      24.1%     2.03e-06     OK
+blis_8x8     2048      190.224      90.31      81.4%     4.27e-07     OK
+blis_8x12    2048      171.745     100.03      90.1%     4.27e-07     OK

@@ -109,4 +109,9 @@ inline GEMM_NOINLINE void gemm_tiled(int M, int N, int K, const float *__restric
     inline in header files like these also means linkage/ODR rules that says thay the function will be included in all the files that include it
     butit doesnt guarantee that the compiler will actually inline that func
     it is safe to define in a header but noinlin says dont inline it for benchmarking
+
+    For variables in header files - inline is used to avoid multiple linkage errors
+    For ex, when 2 files include hte header file which has inline var,
+        if its not inline - both may have its own implementation of the var
+        if inline - refers to the same variable across the program. Chnages made in one reflect everywhere
 */

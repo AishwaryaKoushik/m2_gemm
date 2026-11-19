@@ -56,7 +56,8 @@ all versions at each N (for example 2.03e-06 at N=2048).
 
 1. **Best block size at N=2048 and its working set?**
    Best is BLK=256 (21.10 GFLOPS). Working set is 12 x 256^2 = 786,432 B
-   (768 KB). That exceeds L1 (128 KB), so the tiles live in L2 (16 MB).
+   (768 KB) (ie, 3 blocks each of 256x256 and 4-byte floats each). 
+   That exceeds L1 (128 KB), so the tiles live in L2 (16 MB).
    Smaller blocks fit in L1 but run slower, so fitting in L1 was not what
    decided the winner here.
 

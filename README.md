@@ -79,3 +79,18 @@ auto-vectorized `ikj` loop. The three shapes are within about 7% of each
 other at kc >= 256. These are hot-cache kernel numbers, not full-GEMM
 performance; Day 6 measures the full pipeline.
 Details: [results/day5_notes.md](results/day5notes.md).
+
+### Day 6: packed BLIS-style GEMM (M2 Air, FP32, single thread)
+
+| Version     | N=512 | N=1024 | N=2048 |
+| ----------- | ----- | ------ | ------ |
+| reorder-ikj | 28.07 | 27.67  | 26.78  |
+| blis_8x8    | 94.97 | 98.72  | 90.31  |
+| blis_8x12   | 96.67 | 99.93  | 100.03 |
+
+The full packed GEMM reaches 100 GFLOPS at N=2048 (90% of the 111 GFLOPS estimated
+theoretical peak, 3.7x the auto-vectorized `ikj`), keeping about 93% of the hot-cache
+microkernel speed. Correctness was checked against a double-precision reference on
+10 shapes (including non-multiples of the tile sizes) plus a small-blocking stress test.
+Single run, untuned blocking.
+Details: [results/day6_notes.md](results/day6_notes.md).
