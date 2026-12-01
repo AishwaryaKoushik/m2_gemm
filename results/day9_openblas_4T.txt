@@ -1,0 +1,8 @@
+library=openblas tag=4T VECLIB_MAXIMUM_THREADS=(unset) OPENBLAS_NUM_THREADS=4
+check vs double reference (n=257): rel_error=7.98e-07 OK
+     N   median_ms     GFLOPS    rel_error  check
+   256       0.314     106.90     0.00e+00     OK
+   512       1.928     139.22     9.57e-07     OK
+  1024      11.138     192.80     7.63e-07     OK
+  2048      51.407     334.19     8.41e-07     OK
+  4096     289.604     474.58     6.29e-07     OK

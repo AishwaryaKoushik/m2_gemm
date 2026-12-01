@@ -1,0 +1,87 @@
+Default blocking, vs double-precision reference:
+  mt_8x12  T=1 M=7     N=5     K=3     rel_error=5.03e-08 OK
+  mt_8x12  T=1 M=9     N=9     K=9     rel_error=9.42e-08 OK
+  mt_8x12  T=1 M=100   N=100   K=100   rel_error=3.86e-07 OK
+  mt_8x12  T=1 M=257   N=257   K=257   rel_error=7.98e-07 OK
+  mt_8x12  T=1 M=300   N=200   K=500   rel_error=5.46e-07 OK
+  mt_8x12  T=1 M=513   N=129   K=257   rel_error=6.27e-07 OK
+  mt_8x12  T=2 M=7     N=5     K=3     rel_error=5.03e-08 OK
+  mt_8x12  T=2 M=9     N=9     K=9     rel_error=9.42e-08 OK
+  mt_8x12  T=2 M=100   N=100   K=100   rel_error=3.86e-07 OK
+  mt_8x12  T=2 M=257   N=257   K=257   rel_error=7.98e-07 OK
+  mt_8x12  T=2 M=300   N=200   K=500   rel_error=5.46e-07 OK
+  mt_8x12  T=2 M=513   N=129   K=257   rel_error=6.27e-07 OK
+  mt_8x12  T=3 M=7     N=5     K=3     rel_error=5.03e-08 OK
+  mt_8x12  T=3 M=9     N=9     K=9     rel_error=9.42e-08 OK
+  mt_8x12  T=3 M=100   N=100   K=100   rel_error=3.86e-07 OK
+  mt_8x12  T=3 M=257   N=257   K=257   rel_error=7.98e-07 OK
+  mt_8x12  T=3 M=300   N=200   K=500   rel_error=5.46e-07 OK
+  mt_8x12  T=3 M=513   N=129   K=257   rel_error=6.27e-07 OK
+  mt_8x12  T=4 M=7     N=5     K=3     rel_error=5.03e-08 OK
+  mt_8x12  T=4 M=9     N=9     K=9     rel_error=9.42e-08 OK
+  mt_8x12  T=4 M=100   N=100   K=100   rel_error=3.86e-07 OK
+  mt_8x12  T=4 M=257   N=257   K=257   rel_error=7.98e-07 OK
+  mt_8x12  T=4 M=300   N=200   K=500   rel_error=5.46e-07 OK
+  mt_8x12  T=4 M=513   N=129   K=257   rel_error=6.27e-07 OK
+  mt_8x12  T=8 M=7     N=5     K=3     rel_error=5.03e-08 OK
+  mt_8x12  T=8 M=9     N=9     K=9     rel_error=9.42e-08 OK
+  mt_8x12  T=8 M=100   N=100   K=100   rel_error=3.86e-07 OK
+  mt_8x12  T=8 M=257   N=257   K=257   rel_error=7.98e-07 OK
+  mt_8x12  T=8 M=300   N=200   K=500   rel_error=5.46e-07 OK
+  mt_8x12  T=8 M=513   N=129   K=257   rel_error=6.27e-07 OK
+Small blocking (MC=36, KC=50, NC=60): many blocks per thread, partial strips:
+  mt_8x12  T=3 M=100   N=100   K=100   rel_error=2.32e-07 OK
+  mt_8x12  T=3 M=257   N=257   K=257   rel_error=2.00e-07 OK
+  mt_8x12  T=3 M=513   N=129   K=257   rel_error=1.76e-07 OK
+  mt_8x12  T=4 M=100   N=100   K=100   rel_error=2.32e-07 OK
+  mt_8x12  T=4 M=257   N=257   K=257   rel_error=2.00e-07 OK
+  mt_8x12  T=4 M=513   N=129   K=257   rel_error=1.76e-07 OK
+  mt_8x12  T=8 M=100   N=100   K=100   rel_error=2.32e-07 OK
+  mt_8x12  T=8 M=257   N=257   K=257   rel_error=2.00e-07 OK
+  mt_8x12  T=8 M=513   N=129   K=257   rel_error=1.76e-07 OK
+Large, vs single-thread result (must be identical):
+  mt_8x12  T=2 M=1023  N=1023  K=1023  diff_vs_1thread=0.00e+00 IDENTICAL
+  mt_8x12  T=4 M=1023  N=1023  K=1023  diff_vs_1thread=0.00e+00 IDENTICAL
+  mt_8x12  T=8 M=1023  N=1023  K=1023  diff_vs_1thread=0.00e+00 IDENTICAL
+
+     N  threads   median_ms    GFLOPS  speedup     eff%  check
+   256  day6_1T       0.358     93.71        -        -      -
+   256        1       0.374     89.60    1.00x     100%     OK
+   256        2       0.242    138.77    1.55x      77%     OK
+   256        3       0.245    137.05    1.53x      51%     OK
+   256        4       0.257    130.71    1.46x      36%     OK
+   256        6       0.287    116.74    1.30x      22%     OK
+   256        8       0.331    101.53    1.13x      14%     OK
+
+   512  day6_1T       2.763     97.15        -        -      -
+   512        1       2.815     95.37    1.00x     100%     OK
+   512        2       1.498    179.19    1.88x      94%     OK
+   512        3       1.535    174.86    1.83x      61%     OK
+   512        4       1.309    205.13    2.15x      54%     OK
+   512        6       0.878    305.90    3.21x      53%     OK
+   512        8       0.903    297.19    3.12x      39%     OK
+
+  1024  day6_1T      21.428    100.22        -        -      -
+  1024        1      22.814     94.13    1.00x     100%     OK
+  1024        2      11.975    179.34    1.91x      95%     OK
+  1024        3       8.670    247.70    2.63x      88%     OK
+  1024        4       5.876    365.46    3.88x      97%     OK
+  1024        6       5.893    364.44    3.87x      65%     OK
+  1024        8       5.085    422.30    4.49x      56%     OK
+
+  2048  day6_1T     170.714    100.64        -        -      -
+  2048        1     170.332    100.86    1.00x     100%     OK
+  2048        2      88.350    194.45    1.93x      96%     OK
+  2048        3      68.279    251.61    2.49x      83%     OK
+  2048        4      46.900    366.31    3.63x      91%     OK
+  2048        6      54.439    315.58    3.13x      52%     OK
+  2048        8      46.806    367.05    3.64x      45%     OK
+
+  4096  day6_1T    1405.459     97.79        -        -      -
+  4096        1    1454.341     94.50    1.00x     100%     OK
+  4096        2     742.186    185.18    1.96x      98%     OK
+  4096        3     536.027    256.40    2.71x      90%     OK
+  4096        4     415.363    330.89    3.50x      88%     OK
+  4096        6     421.251    326.26    3.45x      58%     OK
+  4096        8     327.401    419.79    4.44x      56%     OK
+

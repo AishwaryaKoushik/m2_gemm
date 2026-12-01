@@ -41,6 +41,23 @@ target_link_libraries(stream Threads::Threads)
 #Connects the dependency to the target ie, gives stream the thread-related build requirements
 
 add_executable(blis_bench bench/blis_bench.cpp)
+add_executable(tune_bench bench/tune_bench.cpp)
+
+add_executable(mt_bench bench/mt_bench.cpp)
+target_link_libraries(mt_bench Threads::Threads)
+
+add_executable(baseline_accelerate bench/baseline_accelerate.cpp)
+target_link_libraries(baseline_accelerate "-framework Accelerate" Threads::Threads)
+
+set(OPENBLAS_PREFIX /opt/homebrew/opt/openblas)
+if(EXISTS ${OPENBLAS_PREFIX}/include/cblas.h)
+  add_executable(baseline_openblas bench/baseline_openblas.cpp)
+  target_include_directories(baseline_openblas PRIVATE ${OPENBLAS_PREFIX}/include)
+  target_link_directories(baseline_openblas PRIVATE ${OPENBLAS_PREFIX}/lib)
+  target_link_libraries(baseline_openblas openblas Threads::Threads)
+else()
+  message(WARNING "OpenBLAS not found at ${OPENBLAS_PREFIX}; baseline_openblas not built")
+endif()
 
 
 

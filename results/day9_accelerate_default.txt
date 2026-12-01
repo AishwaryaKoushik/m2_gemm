@@ -1,0 +1,8 @@
+library=accelerate tag=default VECLIB_MAXIMUM_THREADS=(unset) OPENBLAS_NUM_THREADS=(unset)
+check vs double reference (n=257): rel_error=7.98e-07 OK
+     N   median_ms     GFLOPS    rel_error  check
+   256       0.042     805.30     0.00e+00     OK
+   512       0.255    1053.03     9.57e-07     OK
+  1024       1.686    1273.56     1.53e-06     OK
+  2048      15.663    1096.86     1.98e-06     OK
+  4096     129.851    1058.44     3.08e-06     OK

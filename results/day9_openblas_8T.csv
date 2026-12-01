@@ -1,0 +1,6 @@
+library,tag,N,median_ms,gflops,rel_error
+openblas,8T,256,0.232,144.50,0.00e+00
+openblas,8T,512,1.455,184.48,9.57e-07
+openblas,8T,1024,8.424,254.92,7.63e-07
+openblas,8T,2048,53.959,318.39,8.41e-07
+openblas,8T,4096,290.570,473.00,6.29e-07

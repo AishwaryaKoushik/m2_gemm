@@ -86,18 +86,21 @@ inline void pack_B(int kc, int nc, const float *B, int ldb, float *Bp)
 }
 
 using KernelFn = void (*)(int, const float *, const float *, float *, int);
-template <int MR, int NR, KernelFn KERN>
+template <int MR, int NR, KernelFn KERN, bool PACK_ONLY = false>
 GEMM_NOINLINE void gemm_blis(int M, int N, int K, const float *A, const float *B, float *C)
 {
     int MC = g_blis.MC, NC = g_blis.NC, KC = g_blis.KC;
     AlignedBuf abuf, bbuf;
+    // allocating MR aligned and NR aligned buffers
     float *Ap = abuf.get(static_cast<size_t>(MC + MR - 1) / MR * MR * KC);
     float *Bp = bbuf.get(static_cast<size_t>((NC + NR - 1) / NR * NR) * KC);
 
+    // kernel does C+=., therefore starting from 0
     for (size_t i = 0; i < static_cast<size_t>(M) * N; ++i)
         C[i] = 0.0f;
 
-    alignas(16) float tmp[MR * NR];
+    alignas(16) float tmp[MR * NR]; // scratch tile for partial edge tiles
+    (void)tmp;                      // to avoid "tmp unused" flag when we're checking PACK_ONLY
 
     for (int jc = 0; jc < N; jc += NC) // picking cols of B
     {
@@ -111,27 +114,30 @@ GEMM_NOINLINE void gemm_blis(int M, int N, int K, const float *A, const float *B
                 int mc = std::min(MC, M - ic);
                 pack_A<MR>(mc, kc, A + static_cast<size_t>(ic) * K + pc, K, Ap);
 
-                for (int jr = 0; jr < nc; jr += NR) // cols of B micro panel
+                if constexpr (!PACK_ONLY)
                 {
-                    int nr = std::min(NR, nc - jr);
-                    const float *bpanel = Bp + static_cast<size_t>(jr / NR) * NR * kc;
-                    for (int ir = 0; ir < mc; ir += MR) // rows of A
+                    for (int jr = 0; jr < nc; jr += NR) // cols of B micro panel
                     {
-                        int mr = std::min(MR, mc - ir);
-                        const float *apanel = Ap + static_cast<size_t>(ir / MR) * MR * kc;
-                        float *c = C + static_cast<size_t>(ic + ir) * N + jc + jr;
-
-                        if (mr == MR && nr == NR)
-                            KERN(kc, apanel, bpanel, c, N);
-                        else
+                        int nr = std::min(NR, nc - jr);
+                        const float *bpanel = Bp + static_cast<size_t>(jr / NR) * NR * kc;
+                        for (int ir = 0; ir < mc; ir += MR) // rows of A
                         {
-                            std::fill(tmp, tmp + MR * NR, 0.0f);
-                            KERN(kc, apanel, bpanel, tmp, NR);
-                            for (int i = 0; i < mr; ++i)
+                            int mr = std::min(MR, mc - ir);
+                            const float *apanel = Ap + static_cast<size_t>(ir / MR) * MR * kc;
+                            float *c = C + static_cast<size_t>(ic + ir) * N + jc + jr;
+
+                            if (mr == MR && nr == NR)
+                                KERN(kc, apanel, bpanel, c, N);
+                            else
                             {
-                                for (int j = 0; j < nr; ++j)
+                                std::fill(tmp, tmp + MR * NR, 0.0f);
+                                KERN(kc, apanel, bpanel, tmp, NR);
+                                for (int i = 0; i < mr; ++i)
                                 {
-                                    c[i * N + j] += tmp[i * NR + j];
+                                    for (int j = 0; j < nr; ++j)
+                                    {
+                                        c[i * N + j] += tmp[i * NR + j];
+                                    }
                                 }
                             }
                         }
@@ -139,5 +145,9 @@ GEMM_NOINLINE void gemm_blis(int M, int N, int K, const float *A, const float *B
                 }
             }
         }
+    }
+    if constexpr (PACK_ONLY)
+    {
+        C[0] = Ap[0] + Bp[0];
     }
 }

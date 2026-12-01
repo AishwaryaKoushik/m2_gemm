@@ -1,0 +1,10 @@
+openblas threads=1
+config: OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY USE_OPENMP neoversen1 MAX_THREADS=56
+library=openblas tag=1T VECLIB_MAXIMUM_THREADS=(unset) OPENBLAS_NUM_THREADS=(unset)
+check vs double reference (n=257): rel_error=7.98e-07 OK
+     N   median_ms     GFLOPS    rel_error  check
+   256       0.473      70.98     0.00e+00     OK
+   512       3.033      88.52     9.57e-07     OK
+  1024      21.705      98.94     7.63e-07     OK
+  2048     165.179     104.01     8.41e-07     OK
+  4096    1332.210     103.17     6.29e-07     OK

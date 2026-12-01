@@ -1,0 +1,6 @@
+library,tag,N,median_ms,gflops,rel_error
+accelerate,1T,256,0.039,858.54,0.00e+00
+accelerate,1T,512,0.371,723.38,9.57e-07
+accelerate,1T,1024,2.060,1042.64,1.53e-06
+accelerate,1T,2048,16.474,1042.87,1.98e-06
+accelerate,1T,4096,147.536,931.57,3.08e-06
